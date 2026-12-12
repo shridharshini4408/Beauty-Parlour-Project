@@ -66,3 +66,6 @@ static/images/              Place for locally hosted image assets
 - Serve Flask behind a production WSGI server and HTTPS; do not use Flask's development server in production.
 - The included salon contact details, prices, address, and image links are sample content. Update them to reflect your business. The sample images and web fonts load from external providers, so an internet connection is required to display them.
 - Appointment slots are shared across the salon (one booking per time). Adjust the schedule in `app.py` if your opening hours differ.
+
+
+<img width="1902" height="915" alt="image" src="https://github.com/user-attachments/assets/b1201ef6-2f17-4b03-a443-236205848ebd" />
