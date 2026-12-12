@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="container">
+    <div class="auth-card">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>Good to see<br><em>you again.</em></h1>
+      <p class="section-copy">Sign in to manage your visits and book your next little ritual.</p>
+      <form method="post" class="form-stack">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <div><label class="form-label" for="email">Email address</label><input class="form-control" type="email" id="email" name="email" autocomplete="email" required maxlength="190" value="{{ request.form.get('email', '') }}"></div>
+        <div><label class="form-label" for="password">Password</label><input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required></div>
+        <button class="btn btn-rose btn-lg w-100" type="submit">Sign in</button>
+      </form>
+      <p class="auth-switch">New to Glamour Glow? <a href="{{ url_for('register') }}">Create an account</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

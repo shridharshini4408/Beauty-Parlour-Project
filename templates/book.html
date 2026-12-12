@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Book an appointment{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-compact">
+  <div class="container"><p class="eyebrow">MAKE A LITTLE SPACE FOR YOU</p><h1>Book your<br><em>glow-up.</em></h1><p>Choose your treatment and a time that feels just right.</p></div>
+</section>
+<section class="section-space pt-0">
+  <div class="container booking-layout">
+    <div class="booking-card">
+      <form method="post" class="form-stack" id="booking-form">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <div><label class="form-label" for="service_id">Choose your service</label>
+          <select class="form-select" id="service_id" name="service_id" required>
+            <option value="">Select a treatment</option>
+            {% for service in services %}<option value="{{ service.id }}" {% if request.form.get('service_id') == service.id|string %}selected{% endif %}>{{ service.name }} · ₹{{ '%.2f'|format(service.price) }} · {{ service.duration_minutes }} min</option>{% endfor %}
+          </select>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label" for="appointment_date">Choose a date</label><input class="form-control" type="date" id="appointment_date" name="appointment_date" min="{{ min_date }}" required value="{{ request.form.get('appointment_date', '') }}"></div>
+          <div class="col-md-6"><label class="form-label" for="time_slot">Available time</label>
+            <select class="form-select" id="time_slot" name="time_slot" required disabled><option value="">Choose service and date first</option></select>
+            <div class="form-text" id="availability-message" aria-live="polite">Appointments are available between 10:00 am and 5:30 pm.</div>
+          </div>
+        </div>
+        <hr class="form-divider">
+        <div><label class="form-label" for="customer_name">Name for the appointment</label><input class="form-control" type="text" id="customer_name" name="customer_name" required maxlength="120" value="{{ request.form.get('customer_name', customer.name if customer else '') }}"></div>
+        <div><label class="form-label" for="customer_phone">Phone number</label><input class="form-control" type="tel" id="customer_phone" name="customer_phone" required minlength="7" maxlength="30" value="{{ request.form.get('customer_phone', customer.phone if customer else '') }}"></div>
+        <div><label class="form-label" for="notes">Anything you’d like us to know? <span class="text-muted">(optional)</span></label><textarea class="form-control" id="notes" name="notes" rows="3" maxlength="1000">{{ request.form.get('notes', '') }}</textarea></div>
+        <button class="btn btn-rose btn-lg w-100" type="submit" {% if not services %}disabled{% endif %}>Request appointment <span aria-hidden="true">→</span></button>
+      </form>
+      {% if not services %}<p class="form-text mt-3">There are no services available to book right now.</p>{% endif %}
+    </div>
+    <aside class="booking-aside"><p class="eyebrow">A NOTE FROM US</p><h2>We’ll take<br><em>good care of you.</em></h2><p>Online bookings are requests. We’ll confirm your appointment as soon as we can. If your plans change, pending appointments can be cancelled from your account.</p><p class="aside-hours">Tue–Sun<br>10:00 am–6:00 pm</p></aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/booking.js') }}"></script>{% endblock %}

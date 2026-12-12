@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Manage appointments{% endblock %}
+{% block content %}
+<section class="dashboard-header dashboard-header-compact"><div class="container"><p class="eyebrow">ADMINISTRATION</p><h1>Guest<br><em>appointments.</em></h1><a class="text-link" href="{{ url_for('admin_dashboard') }}">← Back to dashboard</a></div></section>
+<section class="section-space pt-4"><div class="container">
+  <div class="dashboard-section-title"><div><p class="eyebrow">BOOKING MANAGEMENT</p><h2>All appointments</h2></div></div>
+  <div class="table-responsive admin-table-wrap"><table class="table align-middle"><thead><tr><th>Guest</th><th>Treatment</th><th>Date &amp; time</th><th>Notes</th><th>Status / action</th></tr></thead><tbody>
+    {% for appointment in appointments %}<tr>
+      <td>{{ appointment.customer_name }}<small>{{ appointment.email }}<br>{{ appointment.customer_phone }}</small></td>
+      <td>{{ appointment.service_name }}<small>₹{{ '%.2f'|format(appointment.price) }}</small></td>
+      <td>{{ appointment.appointment_date.strftime('%b %d, %Y') }}<small>{{ appointment.time_display }}</small></td>
+      <td class="notes-cell">{{ appointment.notes or '—' }}</td>
+      <td><span class="status-badge status-{{ appointment.status }}">{{ appointment.status }}</span>
+        {% if appointment.status in ['pending', 'approved'] %}<form method="post" action="{{ url_for('update_appointment_status', appointment_id=appointment.id) }}" class="d-flex gap-2 mt-2">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <select class="form-select form-select-sm" name="status" aria-label="New appointment status"><option value="approved">Approve</option><option value="rejected">Reject</option><option value="completed">Complete</option></select>
+          <button class="btn btn-sm btn-rose" type="submit">Update</button>
+        </form>{% endif %}
+      </td>
+    </tr>{% else %}<tr><td colspan="5" class="text-center py-4">No appointments have been requested yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</div></section>
+{% endblock %}

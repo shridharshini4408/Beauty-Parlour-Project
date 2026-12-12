@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Create your account{% endblock %}
+{% block content %}
+<section class="auth-section">
+  <div class="container">
+    <div class="auth-card">
+      <p class="eyebrow">YOUR GLOW STARTS HERE</p>
+      <h1>Come on in,<br><em>lovely.</em></h1>
+      <p class="section-copy">Create an account to book appointments and keep your visits close.</p>
+      <form method="post" class="form-stack">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+        <div><label class="form-label" for="name">Your name</label><input class="form-control" type="text" id="name" name="name" autocomplete="name" required maxlength="120" value="{{ request.form.get('name', '') }}"></div>
+        <div><label class="form-label" for="email">Email address</label><input class="form-control" type="email" id="email" name="email" autocomplete="email" required maxlength="190" value="{{ request.form.get('email', '') }}"></div>
+        <div><label class="form-label" for="phone">Phone number</label><input class="form-control" type="tel" id="phone" name="phone" autocomplete="tel" required minlength="7" maxlength="30" value="{{ request.form.get('phone', '') }}"></div>
+        <div><label class="form-label" for="password">Password</label><input class="form-control" type="password" id="password" name="password" autocomplete="new-password" required minlength="8"><div class="form-text">Use at least 8 characters.</div></div>
+        <button class="btn btn-rose btn-lg w-100" type="submit">Create my account</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

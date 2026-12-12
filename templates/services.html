@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Our services{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">A MOMENT TO FEEL GOOD</p>
+    <h1>Find your next<br><em>favourite ritual.</em></h1>
+    <p>From a quick refresh to a full day of pampering, there’s a little something for every you.</p>
+  </div>
+</section>
+<section class="section-space">
+  <div class="container">
+    <div class="row g-4">
+      {% for service in services %}
+        <div class="col-sm-6 col-lg-4">
+          <article class="service-card service-card-large">
+            <div class="service-image"><img src="{{ service.image_url }}" alt="{{ service.name }}" loading="lazy"></div>
+            <div class="service-card-body">
+              <p class="service-duration">{{ service.duration_minutes }} min appointment</p>
+              <h2>{{ service.name }}</h2>
+              <p class="service-description">{{ service.description }}</p>
+              <div class="service-price-row"><span>₹{{ '%.2f'|format(service.price) }}</span><a href="{{ url_for('book_appointment') if session.get('user_id') else url_for('register') }}">Book this service <span aria-hidden="true">→</span></a></div>
+            </div>
+          </article>
+        </div>
+      {% else %}
+        <div class="col-12 text-center"><p>There are no services available right now. Please check again soon.</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

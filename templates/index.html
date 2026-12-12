@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}A softer kind of beautiful{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-image" role="img" aria-label="A calm, sunlit beauty studio"></div>
+  <div class="container hero-content">
+    <p class="eyebrow">YOUR MOMENT, YOUR GLOW</p>
+    <h1>Feel beautiful<br><em>in your own way.</em></h1>
+    <p class="hero-intro">Thoughtful beauty rituals, expert hands and a little time just for you.</p>
+    <div class="d-flex flex-wrap gap-3">
+      <a class="btn btn-rose btn-lg" href="{{ url_for('book_appointment') if session.get('user_id') else url_for('register') }}">Book your appointment <span aria-hidden="true">→</span></a>
+      <a class="btn btn-outline-brown btn-lg" href="{{ url_for('services') }}">Explore services</a>
+    </div>
+    <div class="hero-note"><span class="note-stars">★★★★★</span><span>Made for your kind of beautiful</span></div>
+  </div>
+</section>
+
+<section class="section-space intro-section" id="about">
+  <div class="container">
+    <div class="row g-5 align-items-center">
+      <div class="col-lg-6">
+        <div class="editorial-image-wrap">
+          <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?auto=format&fit=crop&w=1100&q=85" alt="A peaceful salon interior with warm natural light" loading="lazy">
+          <span class="image-caption">A softer place to land</span>
+        </div>
+      </div>
+      <div class="col-lg-5 offset-lg-1">
+        <p class="eyebrow">A LITTLE ABOUT US</p>
+        <h2 class="section-title">Beauty that feels<br><em>like you.</em></h2>
+        <p class="section-copy">At Glamour Glow, self-care is never one-size-fits-all. Our caring artists take time to understand what makes you feel your best, then create a thoughtful experience around it.</p>
+        <p class="section-copy">Come as you are. Leave feeling a little more like yourself.</p>
+        <a class="text-link" href="{{ url_for('services') }}">Get to know our treatments <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-space services-section">
+  <div class="container">
+    <div class="section-heading-row">
+      <div><p class="eyebrow">A FEW FAVOURITES</p><h2 class="section-title">Little rituals,<br><em>lovely results.</em></h2></div>
+      <a class="text-link d-none d-md-inline-block" href="{{ url_for('services') }}">View all services <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="row g-4 mt-2">
+      {% for service in services %}
+        <div class="col-sm-6 col-lg-3">
+          <article class="service-card">
+            <a class="service-image" href="{{ url_for('book_appointment') if session.get('user_id') else url_for('register') }}">
+              <img src="{{ service.image_url }}" alt="{{ service.name }}" loading="lazy">
+              <span class="service-arrow" aria-hidden="true">↗</span>
+            </a>
+            <div class="service-card-body">
+              <p class="service-duration">{{ service.duration_minutes }} min</p>
+              <h3>{{ service.name }}</h3>
+              <p class="service-description">{{ service.description }}</p>
+              <div class="service-price-row"><span>From ₹{{ '%.2f'|format(service.price) }}</span><a href="{{ url_for('book_appointment') if session.get('user_id') else url_for('register') }}">Book</a></div>
+            </div>
+          </article>
+        </div>
+      {% else %}
+        <div class="col-12"><p>Our treatment menu is being refreshed. Please check back soon.</p></div>
+      {% endfor %}
+    </div>
+    <a class="text-link d-md-none mt-4" href="{{ url_for('services') }}">View all services <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+
+<section class="offer-band">
+  <div class="container offer-content">
+    <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+    <h2>Your first visit,<br><em>with a little extra glow.</em></h2>
+    <p>Enjoy 15% off your first treatment with us. Your next favourite ritual is waiting.</p>
+    <a class="btn btn-cream" href="{{ url_for('book_appointment') if session.get('user_id') else url_for('register') }}">Claim your welcome treat</a>
+    <span class="offer-flower" aria-hidden="true">✳</span>
+  </div>
+</section>
+
+<section class="section-space testimonials-section">
+  <div class="container text-center">
+    <p class="eyebrow">KIND WORDS</p>
+    <h2 class="section-title">A little love from<br><em>our lovely guests.</em></h2>
+    <div class="row justify-content-center g-4 mt-3">
+      {% for testimonial in testimonials %}
+        <div class="col-md-4">
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="{{ testimonial.rating }} out of 5 stars">{% for _ in range(testimonial.rating) %}★{% endfor %}</div>
+            <blockquote>“{{ testimonial.comment }}”</blockquote>
+            <p class="testimonial-name">{{ testimonial.name }}</p>
+          </article>
+        </div>
+      {% else %}
+        <div class="col-md-7"><article class="testimonial-card"><p class="section-copy mb-0">Our guest stories are coming soon. Visit us and share what you think.</p></article></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="visit-section">
+  <div class="container visit-inner">
+    <div><p class="eyebrow">YOUR CHAIR IS WAITING</p><h2>Make room for<br><em>a little you-time.</em></h2></div>
+    <a class="btn btn-rose btn-lg" href="{{ url_for('book_appointment') if session.get('user_id') else url_for('register') }}">Book your visit <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+{% endblock %}

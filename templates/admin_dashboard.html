@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block content %}
+<section class="dashboard-header"><div class="container"><p class="eyebrow">GLAMOUR GLOW · MANAGEMENT</p><h1>Good day,<br><em>{{ session.get('admin_name') }}.</em></h1><div class="admin-links mt-4"><a class="btn btn-rose" href="{{ url_for('admin_services') }}">Manage services</a><a class="btn btn-outline-brown" href="{{ url_for('admin_appointments') }}">All appointments</a><a class="btn btn-outline-brown" href="{{ url_for('admin_feedback') }}">Guest feedback</a></div></div></section>
+<section class="section-space pt-4"><div class="container">
+  <div class="row g-3 mb-5">
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Customers</span><strong>{{ counts.customers }}</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Appointments</span><strong>{{ counts.appointments }}</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Active services</span><strong>{{ counts.services }}</strong></div></div>
+    <div class="col-6 col-lg-3"><div class="stat-card"><span>Feedback to review</span><strong>{{ counts.pending_feedback }}</strong></div></div>
+  </div>
+  <div class="dashboard-section-title"><div><p class="eyebrow">LATEST BOOKINGS</p><h2>Appointments</h2></div><a class="text-link" href="{{ url_for('admin_appointments') }}">View all →</a></div>
+  <div class="table-responsive admin-table-wrap"><table class="table align-middle"><thead><tr><th>Guest</th><th>Treatment</th><th>Date &amp; time</th><th>Status</th></tr></thead><tbody>
+    {% for appointment in appointments %}<tr><td>{{ appointment.customer_name }}<small>{{ appointment.email }}</small></td><td>{{ appointment.service_name }}</td><td>{{ appointment.appointment_date.strftime('%b %d, %Y') }}<small>{{ appointment.time_display }}</small></td><td><span class="status-badge status-{{ appointment.status }}">{{ appointment.status }}</span></td></tr>{% else %}<tr><td colspan="4" class="text-center py-4">No appointments yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+  <div class="dashboard-section-title mt-5"><div><p class="eyebrow">YOUR COMMUNITY</p><h2>Recent customers</h2></div></div>
+  <div class="table-responsive admin-table-wrap"><table class="table align-middle"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead><tbody>
+    {% for customer in customers %}<tr><td>{{ customer.name }}</td><td>{{ customer.email }}</td><td>{{ customer.phone }}</td><td>{{ customer.created_at.strftime('%b %d, %Y') }}</td></tr>{% else %}<tr><td colspan="4" class="text-center py-4">No customers have registered yet.</td></tr>{% endfor %}
+  </tbody></table></div>
+</div></section>
+{% endblock %}

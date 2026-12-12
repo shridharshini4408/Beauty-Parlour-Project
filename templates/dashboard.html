@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}My account{% endblock %}
+{% block content %}
+<section class="dashboard-header"><div class="container"><p class="eyebrow">YOUR GLAMOUR GLOW ACCOUNT</p><h1>Lovely to see you,<br><em>{{ profile.name }}.</em></h1><a class="btn btn-rose mt-3" href="{{ url_for('book_appointment') }}">Book another visit <span aria-hidden="true">→</span></a></div></section>
+<section class="section-space pt-4">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="profile-card"><p class="eyebrow">YOUR DETAILS</p><h2>{{ profile.name }}</h2><p>{{ profile.email }}</p><p>{{ profile.phone }}</p><p class="form-text">With us since {{ profile.created_at.strftime('%B %Y') }}</p></div>
+        <div class="feedback-form-card mt-4"><p class="eyebrow">SHARE A LITTLE LOVE</p><h2>How was your visit?</h2><form method="post" action="{{ url_for('submit_feedback') }}" class="form-stack">
+          <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+          <div><label class="form-label" for="rating">Your rating</label><select class="form-select" id="rating" name="rating" required><option value="">Choose a rating</option><option value="5">5 — Loved it</option><option value="4">4 — Lovely</option><option value="3">3 — Good</option><option value="2">2 — Could be better</option><option value="1">1 — Not for me</option></select></div>
+          <div><label class="form-label" for="comment">Your feedback</label><textarea class="form-control" id="comment" name="comment" rows="3" maxlength="1000" required></textarea></div>
+          <button class="btn btn-outline-brown" type="submit">Send feedback</button>
+        </form></div>
+      </div>
+      <div class="col-lg-8">
+        <div class="dashboard-section-title"><div><p class="eyebrow">YOUR BOOKINGS</p><h2>Appointments &amp; history</h2></div></div>
+        {% for appointment in appointments %}
+          <article class="appointment-card">
+            <div class="appointment-main">
+              <div class="appointment-date"><span>{{ appointment.appointment_date.strftime('%b') }}</span><strong>{{ appointment.appointment_date.strftime('%d') }}</strong></div>
+              <div><h3>{{ appointment.service_name }}</h3><p>{{ appointment.appointment_date.strftime('%A, %B %d, %Y') }} · {{ appointment.time_display }}</p><p class="appointment-price">₹{{ '%.2f'|format(appointment.price) }}</p></div>
+            </div>
+            <div class="appointment-actions"><span class="status-badge status-{{ appointment.status }}">{{ appointment.status }}</span>
+              {% if appointment.status == 'pending' %}<form method="post" action="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}" data-confirm="Cancel this appointment?"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><button class="btn btn-sm btn-outline-secondary" type="submit">Cancel</button></form>{% endif %}
+            </div>
+          </article>
+        {% else %}
+          <div class="empty-state"><p>No appointments yet. Your next little ritual is just a click away.</p><a class="btn btn-rose" href="{{ url_for('book_appointment') }}">Book your first visit</a></div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
